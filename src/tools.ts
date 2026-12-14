@@ -250,14 +250,20 @@ const gamePreferencesSchema = z.object({
       .int()
       .positive()
       .optional()
-      .describe("Het gewenste aantal spelers."),
+      .describe(
+        "Het gewenste aantal spelers. " +
+          "Laat dit veld weg als de gebruiker geen spelersaantal opgeeft.",
+      ),
 
     maxPlaytime: z
       .number()
       .int()
       .positive()
       .optional()
-      .describe("De maximale speelduur in minuten."),
+      .describe(
+        "De maximale speelduur in minuten." +
+          "Laat dit veld weg als de gebruiker geen maximale speelduur opgeeft.",
+      ),
   }),
 });
 
@@ -283,7 +289,10 @@ function filterGames(games: Game[], gamePreferences: GamePreferences): Game[] {
 
 // Zoekt in de eigen spellenkast op basis van de gebruikersvoorkeuren a.d.h.v. de filterGames functie. Datastructuur wordt aangehouden vanuit gamePreferencesSchema.
 export const searchOwnedGame = tool({
-  description: "Zoekt een spel in de eigen spellenkast.",
+  description:
+    "Zoekt naar spellen in de eigen spellenkast. " +
+    "Geeft een lijst met spellen die voldoen aan het gewenste spelersaantal en de maximale speelduur, inclusief speleigenschappen. " +
+    "Geeft een lege lijst terug als er geen passende spellen zijn.",
   inputSchema: gamePreferencesSchema,
 
   execute: async ({ gamePreferences }) => {
@@ -294,12 +303,21 @@ export const searchOwnedGame = tool({
 // Zoekt nieuwe spellen op basis van de gebruikersvoorkeuren a.d.h.v. de filterGames functie. Datastructuur wordt aangehouden vanuit gamePreferencesSchema.
 export const searchNewGame = tool({
   description:
-    "Zoekt naar nieuwe spellen op basis van de gebruikersvoorkeuren.",
+    "Zoekt naar nieuwe spellen die de gebruiker nog niet bezit. " +
+    "Geeft een lijst met spellen die voldoen aan het gewenste spelersaantal en de maximale speelduur, inclusief spel-ID's en speleigenschappen. " +
+    "Geeft een lege lijst terug als er geen passende spellen zijn.",
   inputSchema: gamePreferencesSchema,
 
   execute: async ({ gamePreferences }) => {
     return filterGames(NEW_GAMES, gamePreferences);
   },
+
+  // Tijdelijke test om een fout in de API-call te simuleren.
+  //   - Promise: de functie is asynchroon.
+  // - Game[]: bij een succesvolle uitvoering retourneert de functie een array met spellen.
+  //   execute: async (): Promise<Game[]> => {
+  //     throw new Error("De spellendatabase is tijdelijk niet beschikbaar.");
+  //   },
 });
 
 // Voegt een nieuw spel toe aan de wensenlijst,
@@ -307,11 +325,15 @@ export const searchNewGame = tool({
 export const addToWishlist = tool({
   description:
     "Voegt een spel toe aan de wensenlijst. " +
-    "Gebruik deze tool alleen als de gebruiker aangeeft " +
-    "dat het spel toegevoegd mag worden.",
+    "Gebruik deze tool alleen als de gebruiker aangeeft dat het spel toegevoegd mag worden. " +
+    "Geeft terug of de toevoeging is gelukt, met een toelichtend bericht.",
 
   inputSchema: z.object({
-    gameId: z.string().describe("Het unieke ID van het spel."),
+    gameId: z
+      .string()
+      .describe(
+        "Het unieke ID van het spel, zoals teruggegeven door searchNewGame. Verzin nooit zelf een ID.",
+      ),
   }),
 
   execute: async ({ gameId }) => {
