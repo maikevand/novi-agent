@@ -261,7 +261,7 @@ const gamePreferencesSchema = z.object({
       .positive()
       .optional()
       .describe(
-        "De maximale speelduur in minuten." +
+        "De maximale speelduur in minuten. " +
           "Laat dit veld weg als de gebruiker geen maximale speelduur opgeeft.",
       ),
   }),
