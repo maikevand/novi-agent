@@ -1,0 +1,11 @@
+instructies ToolLoopAgent aanpassen
+tools en z-schema's aanpassen
+passende stopWhen instellen
+zorgen dat op het juiste moment de juiste tool wordt aangeroepen
+stel grenzen in  Rules:
+  - Never make promises about refunds without checking the policy
+  - Always be empathetic and professional
+  - If you don't know something, say so and offer to escalate
+  - Keep responses concise and actionable
+  - Never share internal company information`,
+bepalen wanneer de tool loops gestopt worden

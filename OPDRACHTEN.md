@@ -12,12 +12,22 @@ Stel deze twee vragen en kijk in de terminal welke stappen de agent zet:
 - "Plan zaterdag een dagje Utrecht vanuit Amsterdam, met de trein."
 
 **Vraag:** welke beslissingen nam de agent bij de tweede vraag zelf? Welke tools, in welke volgorde, en met welke invoer? Waarom koos hij voor activiteiten binnen of buiten?
+[stap 1] reistijd {"van":"Amsterdam","naar":"Utrecht","vervoer":"trein"}
+[stap 2] activiteiten {"stad":"Utrecht","soort":"binnen"}
+[stap 3] antwoord (349 tekens)
+
+Reistijd berekenen Amsterdam Utrecht. 2. Activiteiten opzoeken "binnen" in "Utrecht" 
+Binnenactiviteit omdat het regent en/of 10 graden is. 
 
 ## 2. stopWhen (3 min)
 
 Zet `MAX_STAPPEN` op `2` en stel de tweede vraag uit opdracht 1 opnieuw.
 
 **Vraag:** wat gebeurt er, en waarom? Wat is een goed maximum voor deze agent?
+[stap 1] reistijd {"van":"Amsterdam","naar":"Utrecht","vervoer":"trein"}
+[stap 2] activiteiten {"stad":"Utrecht","soort":"binnen"}
+Er wordt geen output geleverd, omdat het maximaal aantal stappen te snel bereikt wordt.
+Met 3 stappen komen er twee suggesties, evenveel als met 6 stappen.
 
 ## 3. De laatste stap zonder tools (4 min)
 
@@ -33,18 +43,49 @@ prepareStep: ({ stepNumber }) => {
 Stel de vraag opnieuw. Zet daarna `MAX_STAPPEN` terug op `6`, maar laat deze `prepareStep` staan.
 
 **Vraag:** wat is het verschil met opdracht 2? Is het antwoord nu goed?
+Bij max 2 stappen en deze nieuwe prepare step worden de suggesties voor activiteiten al gegeven bij vraag 1 en wordt een activiteit extra gesuggereerd, DOMunder.
+jij > Wat is het weer zaterdag in Utrecht?
+[stap 1] weer {"stad":"Utrecht","dag":"zaterdag"}
+[stap 2] antwoord (556 tekens)
+
+agent > Zaterdag in Utrecht wordt het 10°C en er is regen verwacht.
+
+**Activiteiten voor binnen:**
+
+1. **Centraal Museum Utrecht**
+    - **Reistijd:** Afhankelijk van je locatie.
+    - **Kosten:** Volwassenen €15, kinderen tot 18 jaar gratis.
+
+2. **DOMunder**
+    - **Reistijd:** Afhankelijk van je locatie.
+    - **Kosten:** €12,50 per persoon.
+
+3. **Museum Speelklok**
+    - **Reistijd:** Afhankelijk van je locatie.
+    - **Kosten:** €12 per persoon.
+
+Voor meer details of boekingen kun je dat zelf regelen. Heb je hulp nodig met een specifieke activiteit?
+
+Bij 6 stappen wordt na vraag 1 alleen het weer gegeven, vraag 2 leidt tot de oorspronkelijke 2 activiteiten.
 
 ## 4. De instructie (4 min)
 
 Haal uit `INSTRUCTIES` de regel "Bij regen of harde wind kies je activiteiten binnen." weg. Vraag: "Plan zaterdag een dagje Haarlem vanuit Amsterdam."
 
 **Vraag:** checkt de agent nog steeds het weer? Wat verandert er aan zijn keuzes?
+Er wordt ook een buitenactiviteit gesuggereerd, maar wel aangegeven om rekening te houden met het regenachtige weer.
+
 
 ## 5. activeTools (3 min)
 
 Haal `'weer'` uit de lijst met `activeTools` in `prepareStep`. Vraag: "Plan zaterdag een dagje Utrecht vanuit Amsterdam. Als het regent, iets binnen."
 
 **Vraag:** wat doet de agent nu de tool er wel is, maar hij hem niet mag kiezen? Verzint hij het weer, vraagt hij het, of zegt hij dat hij het niet weet?
+Alleen de binnenactiviteiten worden weergegeven, terwijl het in Amsterdam niet gaat regenen in het weekend. Er wordt niet gezegd dat het weer niet bekend is.
+Er wordt geen rekening gehouden met het weer/er wordt geen weersvoorspelling aangegeven. Wel de suggestie:
+
+Kies een van de activiteiten (of beide) en houd rekening met het regenachtige weer!
+
 
 ## 6. toolApproval (4 min)
 
@@ -52,11 +93,21 @@ Vraag eerst om een plan voor Utrecht, en daarna: "Boek Museum Speelklok voor 2 p
 
 **Vraag:** wat doet de agent als je weigert? Welke tools in een echte applicatie zou jij altijd laten goedkeuren?
 
+Ik kan de escaperoom niet direct voor je boeken. Wil je dat ik eerst de details opzoek, zoals prijs en beschikbaarheid?
+Altijd laten goedkeuren: weer, activiteiten, reistijd, maar niet boeken
+
 ## 7. Een foutscenario (4 min)
 
 Vraag: "Plan zaterdag een dagje Maastricht." De tools hebben geen gegevens over Maastricht en geven een fout.
 
 **Vraag:** hoe gaat de agent met de fout om? Voeg een regel aan `INSTRUCTIES` toe, zodat hij het netjes uitlegt en een alternatief voorstelt. Werkt het?
+
+agent > Het lijkt erop dat ik geen gegevens heb voor Maastricht. Welke andere stad in Nederland zou je willen plannen? Bijvoorbeeld Amsterdam of Utrecht?
+Ik kreeg al een suggestie, dus het leek al te kloppen. Wel nog wat toegevoegd over uitleg.
+
+agent > Sorry, ik heb geen informatie over activiteiten of reistijden voor Maastricht.
+
+Als alternatief stel ik voor om een dagje uit te plannen in Amsterdam, Utrecht, of Rotterdam. Laat maar weten welke stad je wilt!
 
 ## 8. Een eigen tool (8 min)
 

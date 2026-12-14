@@ -1,3 +1,24 @@
+## Antwoorden op de vragen
+
+### 1. Ontwerp je agent
+
+- welke taak je agent uitvoert voor de gebruiker, bijvoorbeeld "een avond uit plannen op basis van stemming en budget";
+  Mijn agent geeft op basis van wensen van de gebruiker (bv. spelersaantal, speelduur, ervaring, gewenste sfeer) suggesties voor een gezelschapsspel om te spelen. Dit kan een spel zijn dat reeds in bezit is, of een suggestie voor een nieuw spel om te kopen. Een nieuwe suggestie voor een spel kan indien de gebruiker dit wenst, worden toegevoegd aan de wensenlijst.
+
+- drie tools, met per tool een naam, wanneer het model hem moet gebruiken, welke invoer hij krijgt en wat hij teruggeeft. Minimaal één tool verandert iets, zoals opslaan, boeken of versturen;
+
+1. searchOwnedGame: deze tool wordt gebruikt als de gebruiker een geschikt spel zoekt om te spelen of specifiek vraagt naar spellen uit de eigen spellenkast. Bij een algemene zoekvraag heeft deze tool de voorkeur. Invoer: spelvoorkeuren van de gebruiker. Uitvoer: spelsuggestie uit de eigen collectie, eventuele alternatieven die gedeeltelijk aan de criteria voldoen en informatie in hoeverre deze spellen aansluiten bij de wensen.
+2. searchNewGame: deze tool wordt gebruikt als de gebruiker op zoek is naar een nieuw spel of als er geen passend spel in de eigen spellenkast is gevonden. De agent bepaalt zelf of deze tool nodig is, rekening houdend met de wensen van de gebruiker. Invoer: spelvoorkeuren van de gebruiker. Uitvoer: suggestie van een nieuw spel dat de speler kan kopen en aansluit bij de aangegeven wensen.
+3. addToWishlist: deze tool wordt gebruikt als de gebruiker aangeeft een nieuw spel op te willen slaan in de wensenlijst. Invoer: ID van het desbetreffende spel. Uitvoer: een bevestiging als het spel succesvol is toegevoegd aan de wensenlijst.
+
+- twee vragen van een gebruiker waarvoor je agent meerdere tools na elkaar nodig heeft.
+
+1. Kun je een spel voor 6 personen vinden dat maximaal 30 minuten duurt? Kijk eerst in mijn eigen spellenkast en zoek eventueel een nieuw spel als ik niets passends heb (afhankelijk van de uitkomst van searchOwnedGame wordt bepaald of ook searchNewGame nodig is).
+2. Zoek een nieuw coöperatief spel dat je met z'n tweeën kan spelen en dat ongeveer 45 minuten duurt. Voeg de beste suggestie direct toe aan mijn wensenlijst (searchNewGame om een nieuw spel te zoeken en addToWishlist om de beste suggestie op te slaan).
+
+- Waarom past een agent bij deze taak, en niet een vaste workflow?
+  De agent bepaalt zelf welke tools er nodig zijn en kan hiermee zelfstandig bepalen of het nodig is de eigen spellenkast te doorzoeken, nieuwe spellen te zoeken en/of een spel toe te voegen aan de wensenlijst. Een agent is in dit geval gebruiksvriendelijk, omdat deze o.b.v. de wensen van de gebruiker en de resultaten van eerdere toolaanroepen zelfstandig vervolgstappen kan bepalen. Zo kan de agent proactief naar nieuwe spelsuggesties zoeken als searchOwnedGame geen voldoende passende resultaten heeft opgeleverd, zonder dat de gebruiker hier expliciet om hoeft te vragen. Bij een vaste workflow zou ik de verschillende routes en beslismomenten vooraf moeten programmeren. Met een agent kan het model zelf bepalen welke tools in welke volgorde nodig zijn. Hierdoor kan de agent flexibel inspelen op verschillende gebruikersvragen en natuurlijker omgaan met de wensen van de gebruiker.
+
 ## Opdrachtbeschrijving
 
 In de les heb je geëxperimenteerd met een agent die een dagje uit plant, en je hebt gezien dat de vacaturebot uit de vorige lessen eigenlijk al een agent was: een model dat in een loop tools aanroept en zelf beslist wat de volgende stap is. In deze opdracht bouw je een kleine agent voor je eigen eindopdracht. De eindopdracht vraagt een agent-based flow die met `stopWhen` zelfstandig meerdere stappen zet, en bij de verdediging moet je het ontwerp van je agent kunnen uitleggen. Daar werk je nu naartoe.
